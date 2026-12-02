@@ -9,7 +9,7 @@ Labels: **[Confirmed]** William decided it. **[Assumption]** we believe it but h
 1. **What:** An always-on platform. Assign an issue to a bot, and an AI agent writes the code, runs tests, gets two AI reviews, and opens a PR. A human always merges.
 2. **Why:** Take routine coding work off people while a human stays in control of what ships.
 3. **MVP criteria [Confirmed]:** (1) a working flow from issue to output, (2) good context management, (3) agents ask humans instead of guessing. Plus limits on token use and sub-agent spawning.
-4. **Cost:** About $600/month for 10 agents [Confirmed]. Whether that includes model usage: TBD — question for William.
+4. **Cost:** About budget for 10 agents [Confirmed]. Whether that includes model usage: TBD — question for William.
 5. **Access needed:** Nothing to review this PR. After approval, William gives OpenCode API access and server access [Confirmed]. Full list in section 9. Where it all runs: section 10.
 
 ## 2. Problem and goal
