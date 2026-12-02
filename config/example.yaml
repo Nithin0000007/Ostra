@@ -1,14 +1,14 @@
 # Example config. Copy to a private location and fill in your values.
 # No secrets here. Secrets go in Ansible Vault or environment variables.
-# Every "TBD" is a question for William (see docs/risks-and-questions.md).
+# "TBD" means the value is not decided yet. The 4 open questions are in docs/questions.md.
 # Key names are a [Proposed] design; they are not tied to any existing tool.
 
 limits:
   max_retries: 2              # [Proposed]
   max_subagents_per_task: 3   # [Proposed]
-  max_tokens_per_task: null   # TBD — question for William
-  daily_spend_cap_usd: null   # TBD — question for William
-  max_task_minutes: null      # TBD — question for William
+  max_tokens_per_task: null   # TBD
+  daily_spend_cap_usd: null   # TBD
+  max_task_minutes: null      # TBD
   max_parallel_tasks_per_server: 1   # [Confirmed] one agent per server
 
 fleet:
@@ -30,8 +30,8 @@ repos:
 
 model:
   provider: deepseek          # [Confirmed]
-  name: deepseek-flash        # [Confirmed]. Used through OpenCode. Check the exact model ID: TBD — question for William
-  # Credentials come through OpenCode. Whether a separate key is needed: TBD — question for William.
+  name: deepseek-flash        # [Confirmed]. Used through OpenCode. Check the exact model ID: TBD
+  # Credentials come through OpenCode. Whether a separate key is needed: TBD.
   api_key_env: MODEL_API_KEY  # Name of the environment variable. The key itself is not stored here.
 
 agent:
@@ -53,9 +53,9 @@ container:
   fresh_per_task: true
   run_as_root: false
   privileged: false
-  cpu_limit: null             # TBD — question for William
-  memory_limit: null          # TBD — question for William
-  allowed_hosts: []           # Hosts the container may reach. TBD — question for William
+  cpu_limit: null             # TBD
+  memory_limit: null          # TBD
+  allowed_hosts: []           # Hosts the container may reach. TBD
 
 mattermost:
   url: "https://mattermost.example.com"
@@ -70,4 +70,4 @@ database:
   url_env: DATABASE_URL       # Postgres connection string, kept out of this file
 
 audit:
-  retention_days: null        # TBD — question for William
+  retention_days: null        # TBD

@@ -2,7 +2,7 @@
 
 How Ansible sets up a blank Debian 13 server with no manual SSH. Nobody logs in to configure it by hand. If a server is wrong, fix the code and re-run it.
 
-> **Status:** `deploy/ansible/` is not in this repo yet, and nothing here has been run. File names below follow the plan (`site.yml`, `verify.yml`, an inventory, a vault) and must be checked against the real files once they are added. Anything marked TBD is a question for William. The first real run happens after William gives server access.
+> **Status:** `deploy/ansible/` is not in this repo yet, and nothing here has been run. File names below follow the plan (`site.yml`, `verify.yml`, an inventory, a vault) and must be checked against the real files once they are added. Anything marked TBD is not decided yet. The open questions are in `questions.md`. The first real run happens after William gives server access.
 
 ## Where everything runs [Proposed]
 
@@ -34,12 +34,12 @@ flowchart LR
 - Agent servers: 4 cores, 8 GB, one agent each [Confirmed]. 2 first, up to 10 later [Proposed].
 - Control server: runs the orchestrator and Postgres, separate from the agents. Size and cost: TBD — question for William.
 - Mattermost and GitHub are not deployed by us. We connect to them.
-- Postgres backups: TBD — question for William.
+- Postgres backups: TBD.
 
 ## What you need
 
 - A machine to run Ansible from (the control machine).
-- Ansible and ansible-lint installed there. Versions: TBD — question for William.
+- Ansible and ansible-lint installed there. Versions: TBD.
 - A blank Debian 13 server, reachable by the way William sets up. First-contact access (OVH-provided key or user): TBD — question for William.
 - The vault password, from the team password manager.
 
@@ -96,7 +96,7 @@ If a server is broken or you don't trust it:
 2. Run `site.yml` on it.
 3. Run `verify.yml` on it.
 
-No data should live only on the agent server. The orchestrator database is separate. Where Postgres runs: TBD — question for William.
+No data should live only on the agent server. The orchestrator database is separate. Where Postgres runs: TBD.
 
 ## 7. Before you push
 

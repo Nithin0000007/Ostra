@@ -12,7 +12,8 @@ An always-on AI agent platform. Assign an issue to a bot. An agent on its own se
 |-----|----------------|
 | [docs/spec.md](docs/spec.md) | Start here. Scope, decisions, phases, guardrails |
 | [docs/architecture.md](docs/architecture.md) | Components, task states, diagrams |
-| [docs/security.md](docs/security.md) | Isolation, secrets, untrusted input, access list |
+| [docs/security.md](docs/security.md) | Isolation, secrets, untrusted input, audit logs |
+| [docs/access_list.md](docs/access_list.md) | Access needed after approval |
 | [docs/deployment.md](docs/deployment.md) | Setting up a server with Ansible |
-| [docs/risks-and-questions.md](docs/risks-and-questions.md) | Risks and open questions |
+| [docs/questions.md](docs/questions.md) | Open questions for William |
 | [config/example.yaml](config/example.yaml) | Example config (no secrets) |

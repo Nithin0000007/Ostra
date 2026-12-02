@@ -2,15 +2,15 @@
 
 ## Components
 
-| Component | Job | Status |
-|-----------|-----|--------|
+| Component | Job |
+|-----------|-----|
 | Orchestrator (Node/TypeScript) | Receives issues, keeps task state, picks a server, enforces limits, runs the kill switch  |
 | Postgres | Stores tasks, states, token and spend counts, audit log  |
 | Agent server (OVH VPS, Debian 13) | One per agent. Runs the task containers |
 | OpenCode | The agent. Runs the coding loop in the task container, with DeepSeek Flash. |
 | DeepSeek Flash | The model |
 | Task container (Docker) | A fresh one for each task, deleted afterwards  |
-| Reviewer agents (2) | Review the change before the PR is shown to humans (the flow has two reviewers; how they run: TBD — question for William) |
+| Reviewer agents (2) | Review the change before the PR is shown to humans (the flow has two reviewers; how they run: TBD) |
 | Mattermost | Questions to humans, alerts, kill switch |
 | Issue tracker / code host | Issues in, PRs out. GitHub |
 | Ansible | Builds and verifies servers  |
@@ -33,7 +33,7 @@ Any working state can also go to `NEEDS_HUMAN` or `FAILED`.
 | PR_OPEN | PR is open and waiting for a human to merge |
 | DONE | A human merged or closed the PR |
 | NEEDS_HUMAN | Agent asked a question in Mattermost and is waiting. Resumes when answered |
-| FAILED | Retry, token or sub-agent limit hit, or the kill switch was used. A human is told why | Whether review changes count as retries: TBD — question for William.
+| FAILED | Retry, token or sub-agent limit hit, or the kill switch was used. A human is told why. Whether review changes count as retries: TBD |
 
 ## Diagram 1 – System overview
 
@@ -84,15 +84,21 @@ stateDiagram-v2
     PR_OPEN --> DONE: human merges or closes
     NEEDS_HUMAN --> SPEC: human answered
     NEEDS_HUMAN --> CODING: human answered
+    NEEDS_HUMAN --> VERIFYING: human answered
+    NEEDS_HUMAN --> REVIEW: human answered
     CODING --> FAILED: limit hit or kill switch
+    NEEDS_HUMAN --> FAILED: kill switch
+    VERIFYING --> NEEDS_HUMAN: unsure
     VERIFYING --> FAILED: retries used up
+    REVIEW --> NEEDS_HUMAN: unsure
+    REVIEW --> FAILED: retries used up or kill switch
     DONE --> [*]
     FAILED --> [*]
 ```
 
 ## Data flow
 
-1. The issue arrives. How: TBD — question for William (webhook or polling) [Assumption: GitHub webhook].
+1. The orchestrator polls GitHub and finds an issue assigned to the bot [Proposed]. This avoids opening a public port. Webhooks can come later.
 2. The orchestrator writes a task row, checks the allowlist, and picks a free server.
 3. The agent starts a fresh container, clones the repo, and works.
 4. Token and spend use is reported to the orchestrator, which stops the task at the cap.
@@ -107,5 +113,5 @@ MVP criterion 2 approach, to be tested in Phase 2:
 - Long outputs (test logs, large files) are summarized or cut before they go to the model.
 - Each task starts clean. Nothing carries over from other tasks.
 - Sub-agents get only the part of the context they need.
-- Test: a task larger than one model window must finish with the key facts intact. Pass/fail rule: TBD — question for William.
-- Model window size and OpenCode context features: TBD — question for William. We have not verified them.
+- Test: a task larger than one model window must finish with the key facts intact. Pass/fail rule: TBD.
+- Model window size and OpenCode context features: TBD. We have not verified them.

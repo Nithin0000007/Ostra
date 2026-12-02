@@ -80,8 +80,8 @@ All values are set in `config/example.yaml`.
 | Ask, don't guess | If unsure, ask in Mattermost and wait. | [Confirmed] |
 | Retries | Max 2 per task, then the task fails and a human is told. | [Proposed] |
 | Sub-agents | Max 3 per task. | [Proposed] |
-| Token cap | Per-task cap. The task stops at the cap. Value: TBD — question for William. | [Proposed] |
-| Daily spend cap | New tasks pause at the cap. Value: TBD — question for William. | [Proposed] |
+| Token cap | Per-task cap. The task stops at the cap. Value: TBD. | [Proposed] |
+| Daily spend cap | New tasks pause at the cap. Value: TBD. | [Proposed] |
 | Kill switch | One action stops all agents. | [Proposed] |
 | Repo allowlist | Agents only work on listed repos. | [Proposed] |
 | Quality gate | Tests, lint and build pass before review. | [Confirmed] |
@@ -90,7 +90,7 @@ Isolation, secrets and untrusted input are in `security.md`.
 
 ## 7. Phases
 
-No dates. Timing: TBD — question for William.
+No dates. Timing: TBD.
 
 **Phase 1 – One issue to one PR.** One agent server, orchestrator skeleton, Postgres, one test repo.
 *Done when:*
@@ -124,7 +124,7 @@ No dates. Timing: TBD — question for William.
 
 ## 8. Success metrics
 
-Targets are TBD — question for William. We have no baseline until the pilot.
+Targets are TBD. We have no baseline until the pilot.
 
 | MVP criterion | How we measure |
 |---------------|----------------|
@@ -136,7 +136,7 @@ Also tracked: cost per merged PR, monthly spend vs budget, tasks stopped by a li
 
 ## 9. Access needed to continue
 
-Nothing is needed to review this PR. After William approves it, this is what I need, in the order I need it. Scopes and reasons are in `security.md`.
+Nothing is needed to review this PR. After William approves it, this is what I need, in the order I need it. Scopes and reasons are in `security.md`. Same list as `access_list.md`.
 
 | # | Access | Used for | Needed by | Status |
 |---|--------|----------|-----------|--------|
@@ -165,5 +165,5 @@ Not needed: production systems, customer data, merge rights.
 - Ansible builds every server from blank Debian 13. Nobody logs in to set things up by hand.
 - Secrets sit in Ansible Vault. They are never in the repo.
 - To add an agent, add a host to the inventory and run Ansible again.
-- To find new issues, the orchestrator polls GitHub for the first version. This avoids opening a public port. Webhooks can come later. TBD — question for William.
+- To find new issues, the orchestrator polls GitHub for the first version. This avoids opening a public port. Webhooks can come later.
 - The control server is an extra cost. Whether it fits in the $600/month: TBD — question for William.

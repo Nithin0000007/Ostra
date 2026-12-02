@@ -1,9 +1,6 @@
-#Questions
+# Questions for William
 
-
-## Questions for William
-
-Already decided, so not asked: we use OpenCode , DeepSeek Flash comes through OpenCode, and GitHub is the plan for issues and PRs. Tell us if any of these is wrong.
+Already decided, so not asked: we use OpenCode, DeepSeek Flash comes through OpenCode, and GitHub is the plan for issues and PRs. Tell us if any of these is wrong.
 
 **Money and limits**
 
@@ -14,6 +11,3 @@ Already decided, so not asked: we use OpenCode , DeepSeek Flash comes through Op
 
 3. What form does server access take: an OVH account, an API key, or SSH keys on existing servers?
 4. Do we need to create a new Mattermost workspace, or is there an existing one we can get access to? If one exists, which channel should we use?
-
-
-
