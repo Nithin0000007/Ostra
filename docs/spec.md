@@ -10,7 +10,7 @@ Labels: **[Confirmed]** William decided it. **[Assumption]** we believe it but h
 2. **Why:** Take routine coding work off people while a human stays in control of what ships.
 3. **MVP criteria [Confirmed]:** (1) a working flow from issue to output, (2) good context management, (3) agents ask humans instead of guessing. Plus limits on token use and sub-agent spawning.
 4. **Cost:** About $600/month for 10 agents [Confirmed]. Whether that includes model usage: TBD — question for William.
-5. **Access needed:** Nothing to review this PR. After approval, William gives the OpenCode API access and server access [Confirmed]. Full list in section 9.
+5. **Access needed:** Nothing to review this PR. After approval, William gives OpenCode API access and server access [Confirmed]. Full list in section 9. Where it all runs: section 10.
 
 ## 2. Problem and goal
 
@@ -59,15 +59,15 @@ At any step the agent can stop and ask a human in Mattermost. The task waits unt
 
 | Part | Choice | Status |
 |------|--------|--------|
-| Agent runtime | OpenCode (Hermes or OpenCode, not both, so we use OpenCode). William is giving OpenCode API access | [Confirmed] that it is one of the two. [Proposed] that it is OpenCode. William to confirm |
-| Model | DeepSeek Flash | [Confirmed] |
+| Agent | OpenCode. Hermes is not used (one or the other, not both) | [Confirmed] |
+| Model | DeepSeek Flash, used through OpenCode | [Confirmed] |
 | Servers | OVH VPS, blank Debian 13, 4 cores, 8 GB, one agent each | [Confirmed] |
 | Chat | Mattermost | [Confirmed] |
 | Orchestrator | Node/TypeScript. Temporal later only if needed | [Proposed] |
 | State | Postgres | [Proposed] |
 | Task isolation | A fresh Docker container per task | [Proposed] |
 | Server setup | Ansible | [Proposed] |
-| Issue tracker and code host | GitHub | [Assumption] — TBD, question for William |
+| Issue tracker and code host | GitHub (GitHub Issues, PRs on GitHub) | [Proposed] |
 | Fleet size | 2 agent servers first, 10 after a pilot | [Proposed] |
 
 ## 6. Guardrails
@@ -134,14 +134,36 @@ Targets are TBD — question for William. We have no baseline until the pilot.
 
 Also tracked: cost per merged PR, monthly spend vs budget, tasks stopped by a limit, PRs merged as-is / changed / rejected, time from issue to PR.
 
-## 9. Access I need from William
+## 9. Access needed to continue
 
-Needed only after he approves this PR [Confirmed]. Details and scopes are in `security.md`.
+Nothing is needed to review this PR. After William approves it, this is what I need, in the order I need it. Scopes and reasons are in `security.md`.
 
-| Access | For | Status |
-|--------|-----|--------|
-| OpenCode API access | The coding agent | [Confirmed] |
-| Server access (the OVH VPSes) | Running Ansible and the agents | [Confirmed]. Exact form (OVH account or SSH key): TBD — question for William |
-| Model API key for DeepSeek Flash | The model | TBD — question for William (may be covered by the OpenCode access) |
-| GitHub bot identity and a test repo | Issues in, PRs out | [Assumption] |
-| Mattermost bot and channel | Questions and alerts | [Assumption] |
+| # | Access | Used for | Needed by | Status |
+|---|--------|----------|-----------|--------|
+| 1 | OpenCode API access (includes the DeepSeek Flash model) | The coding agent and the model | Phase 1 | [Confirmed] |
+| 2 | Server access to the OVH VPSes | Running Ansible, running agents | Phase 1 | [Confirmed]. Form (OVH account, API key or SSH key): TBD — question for William |
+| 3 | GitHub bot account or app, and one test repo | Reading issues, pushing branches, opening PRs. No merge or admin rights | Phase 1 | [Proposed] |
+| 4 | Mattermost bot and one channel | Questions to humans, alerts, kill switch | Phase 2 | [Assumption] |
+| 5 | A shared place for the Ansible Vault password (password manager) | Server secrets | Phase 1 | [Proposed] |
+
+Not needed: production systems, customer data, merge rights.
+
+## 10. Where and how it is deployed
+
+[Proposed] unless marked. More detail in `deployment.md`.
+
+| Part | Where it runs | Status |
+|------|---------------|--------|
+| Agent servers | OVH VPSes, blank Debian 13, 4 cores, 8 GB, one agent each. 2 first, 10 after the pilot | [Confirmed] for the servers. Count is [Proposed] |
+| Task containers | Docker on each agent server, one per task | [Proposed] |
+| Orchestrator and Postgres | One more OVH VPS (a "control server"), separate from the agents. Size: TBD — question for William | [Proposed] |
+| Mattermost | William's existing Mattermost. TBD — question for William | [Assumption] |
+| Code, issues, PRs | GitHub (hosted) | [Proposed] |
+| Model | DeepSeek Flash through OpenCode. Outbound calls only | [Confirmed] |
+
+**How:**
+- Ansible builds every server from blank Debian 13. Nobody logs in to set things up by hand.
+- Secrets sit in Ansible Vault. They are never in the repo.
+- To add an agent, add a host to the inventory and run Ansible again.
+- To find new issues, the orchestrator polls GitHub for the first version. This avoids opening a public port. Webhooks can come later. TBD — question for William.
+- The control server is an extra cost. Whether it fits in the $600/month: TBD — question for William.

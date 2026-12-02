@@ -7,12 +7,12 @@
 | Orchestrator (Node/TypeScript) | Receives issues, keeps task state, picks a server, enforces limits, runs the kill switch  |
 | Postgres | Stores tasks, states, token and spend counts, audit log  |
 | Agent server (OVH VPS, Debian 13) | One per agent. Runs the task containers |
-| OpenCode | The agent. Runs the coding loop in the task container. Hermes is the other option; only one is used, William to confirm [Proposed] |
+| OpenCode | The agent. Runs the coding loop in the task container, with DeepSeek Flash. Hermes is not used |
 | DeepSeek Flash | The model |
 | Task container (Docker) | A fresh one for each task, deleted afterwards  |
 | Reviewer agents (2) | Review the change before the PR is shown to humans (the flow has two reviewers; how they run: TBD — question for William) |
 | Mattermost | Questions to humans, alerts, kill switch |
-| Issue tracker / code host | Issues in, PRs out : GitHub |
+| Issue tracker / code host | Issues in, PRs out. GitHub |
 | Ansible | Builds and verifies servers  |
 
 ## Task states

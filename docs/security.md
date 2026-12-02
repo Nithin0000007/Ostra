@@ -35,16 +35,14 @@ Issue text, comments, repo files, test output and web pages can all contain inst
 
 ## Access list
 
-For William to provide after he approves the spec [Confirmed]: OpenCode API access and server access. The rest is [Assumption] until William confirms.
+Nothing is needed to review the spec PR. After William approves, I need the items below [Confirmed for 1 and 2]. Same list as `spec.md` section 9.
 
-| Access | Scope | Why | Status |
-|--------|-------|-----|--------|
-| OpenCode API access | Minimum needed to run the coding agent | Coding agent | [Confirmed] |
-| Server access to the OVH VPSes | Exact form: TBD — question for William. Ansible needs a way in that does not use a person's manual SSH | Run Ansible, run agents | [Confirmed] |
-| DeepSeek Flash API key | Spend limit set on the provider side if possible | Model | TBD — question for William (may be covered by the OpenCode access) |
-| Git host bot identity | Read repos on the allowlist, push branches, open PRs. No merge, no admin | Issues in, PRs out | [Assumption] |
-| A test repo | A repo where agents can be tried safely | Phases 1–2 | [Assumption] |
-| Mattermost bot and a channel | Post and read in one channel | Questions, alerts | [Assumption] |
-| Place for the vault password | Password manager | Ansible Vault | [Proposed] |
+| # | Access | Scope | Why | Needed by | Status |
+|---|--------|-------|-----|-----------|--------|
+| 1 | OpenCode API access | Includes the DeepSeek Flash model. Spend limit on the provider side if possible | Coding agent and model | Phase 1 | [Confirmed] |
+| 2 | Server access to the OVH VPSes | Form: TBD — question for William. Ansible needs a way in that is not a person's manual SSH | Run Ansible, run agents | Phase 1 | [Confirmed] |
+| 3 | GitHub bot account or app, and a test repo | Read repos on the allowlist, read issues, push branches, open PRs. No merge, no admin | Issues in, PRs out | Phase 1 | [Proposed] |
+| 4 | Mattermost bot and one channel | Post and read in that channel | Questions, alerts | Phase 2 | [Assumption] |
+| 5 | Password manager entry for the vault password | Team access only | Ansible Vault | Phase 1 | [Proposed] |
 
 I do not need: access to production systems, customer data, or merge rights.

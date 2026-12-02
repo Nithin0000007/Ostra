@@ -4,6 +4,38 @@ How Ansible sets up a blank Debian 13 server with no manual SSH. Nobody logs in 
 
 > **Status:** `deploy/ansible/` is not in this repo yet, and nothing here has been run. File names below follow the plan (`site.yml`, `verify.yml`, an inventory, a vault) and must be checked against the real files once they are added. Anything marked TBD is a question for William. The first real run happens after William gives server access.
 
+## Where everything runs [Proposed]
+
+```mermaid
+flowchart LR
+    ME[Control machine<br/>runs Ansible]
+    subgraph OVH[OVH, Debian 13]
+        CTL[Control server<br/>orchestrator + Postgres]
+        A1[Agent server 1<br/>OpenCode + task containers]
+        A2[Agent server 2<br/>OpenCode + task containers]
+    end
+    GH[GitHub]
+    MM[Mattermost]
+    LLM[DeepSeek Flash via OpenCode]
+
+    ME -- Ansible --> CTL
+    ME -- Ansible --> A1
+    ME -- Ansible --> A2
+    CTL -- polls issues --> GH
+    A1 -- PRs --> GH
+    A2 -- PRs --> GH
+    CTL <--> MM
+    A1 --> LLM
+    A2 --> LLM
+    CTL -- tasks --> A1
+    CTL -- tasks --> A2
+```
+
+- Agent servers: 4 cores, 8 GB, one agent each [Confirmed]. 2 first, up to 10 later [Proposed].
+- Control server: runs the orchestrator and Postgres, separate from the agents. Size and cost: TBD — question for William.
+- Mattermost and GitHub are not deployed by us. We connect to them.
+- Postgres backups: TBD — question for William.
+
 ## What you need
 
 - A machine to run Ansible from (the control machine).

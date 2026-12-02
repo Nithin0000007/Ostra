@@ -21,37 +21,38 @@
 
 ## Questions for William
 
+Already decided, so not asked: we use OpenCode (not Hermes), DeepSeek Flash comes through OpenCode, and GitHub is the plan for issues and PRs. Tell us if any of these is wrong.
+
 **Money and limits**
 
-1. Does the ~$600/month for 10 agents include model usage, or only the servers? If it includes both, what split did you assume?
-2. What is the per-task token cap?
-3. What is the daily spend cap?
-4. What is the task time limit?
+1. Does the ~$600/month for 10 agents include model usage, or only the servers?
+2. Does it include the control server for the orchestrator and Postgres? If not, is one extra server OK?
+3. What is the per-task token cap?
+4. What is the daily spend cap?
+5. What is the task time limit?
 
-**Access**
+**Access and deployment**
 
-5. Please confirm we use OpenCode and not Hermes. Which of the two do you want? If OpenCode alone cannot do the always-on loop, Mattermost questions, sub-agent limits and token reporting, the orchestrator will do those.
-6. What exactly does "OpenCode API access" mean: an OpenCode account, or a model key that OpenCode uses?
-7. Is the DeepSeek Flash key separate from the OpenCode access?
-8. What form does server access take: an OVH account, an API key, or SSH keys on existing servers?
-9. Where does Postgres and the orchestrator run?
+6. What form does server access take: an OVH account, an API key, or SSH keys on existing servers?
+7. Does OpenCode API access need a separate model key, or does it cover DeepSeek Flash?
+8. Is the orchestrator on its own control server, or on one of the agent servers? What size?
+9. Is there an existing Mattermost we can use? Which channel?
+10. Issues: polling (no public port) or webhooks (needs a public HTTPS endpoint)? We propose polling first.
+11. Who backs up Postgres, and how?
+12. Which GitHub repos go on the allowlist, and which one is the test repo?
+13. Which GitHub users can assign the bot?
 
 **Flow**
 
-10. Is the issue tracker and code host GitHub? If not, which?
-11. How do issues reach the orchestrator: webhook or polling?
-12. Which users can assign the bot?
-13. Do reviewer-requested changes count as retries?
-14. How do the 2 reviewers differ (different model, different instructions, or both)?
-15. Which repos go on the allowlist for the pilot, and which one is the test repo?
-16. Which Mattermost channel or channels should the bot use?
+14. Do reviewer-requested changes count as retries?
+15. How do the 2 reviewers differ (different model, different instructions, or both)?
 
 **Quality and rollout**
 
-17. What are the targets for the success metrics?
-18. What counts as passing the context management test?
-19. What are the phase dates?
-20. How long should audit logs be kept?
-21. Who is the contact if a secret leaks?
-22. Which Ansible and ansible-lint versions should we use?
-23. What licence for the open-source release?
+16. What are the targets for the success metrics?
+17. What counts as passing the context management test?
+18. What are the phase dates?
+19. How long should audit logs be kept?
+20. Who is the contact if a secret leaks?
+21. Which Ansible and ansible-lint versions should we use?
+22. What licence for the open-source release?

@@ -30,7 +30,8 @@ repos:
 
 model:
   provider: deepseek          # [Confirmed]
-  name: deepseek-flash        # [Confirmed]. Check the exact model ID: TBD — question for William
+  name: deepseek-flash        # [Confirmed]. Used through OpenCode. Check the exact model ID: TBD — question for William
+  # Credentials come through OpenCode. Whether a separate key is needed: TBD — question for William.
   api_key_env: MODEL_API_KEY  # Name of the environment variable. The key itself is not stored here.
 
 agent:
@@ -63,7 +64,7 @@ mattermost:
   bot_token_env: MATTERMOST_BOT_TOKEN
 
 git_host:
-  provider: github            # [Assumption]
+  provider: github            # [Proposed]
   bot_token_env: GIT_BOT_TOKEN
 
 database:
