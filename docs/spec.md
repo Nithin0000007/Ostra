@@ -59,7 +59,7 @@ At any step the agent can stop and ask a human in Mattermost. The task waits unt
 
 | Part | Choice | Status |
 |------|--------|--------|
-| Agent | OpenCode. Hermes is not used (one or the other, not both) | [Confirmed] |
+| Agent | OpenCode | [Confirmed] |
 | Model | DeepSeek Flash, used through OpenCode | [Confirmed] |
 | Servers | OVH VPS, blank Debian 13, 4 cores, 8 GB, one agent each | [Confirmed] |
 | Chat | Mattermost | [Confirmed] |

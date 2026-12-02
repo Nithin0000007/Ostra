@@ -35,7 +35,6 @@ model:
   api_key_env: MODEL_API_KEY  # Name of the environment variable. The key itself is not stored here.
 
 agent:
-  # William chose Hermes OR OpenCode, not both [Confirmed].
   # OpenCode is the working choice [Proposed]. William to confirm.
   runtime: opencode
 
