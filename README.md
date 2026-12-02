@@ -16,18 +16,3 @@ An always-on AI agent platform. Assign an issue to a bot. An agent on its own se
 | [docs/deployment.md](docs/deployment.md) | Setting up a server with Ansible |
 | [docs/risks-and-questions.md](docs/risks-and-questions.md) | Risks and open questions |
 | [config/example.yaml](config/example.yaml) | Example config (no secrets) |
-
-## Quick start
-
-TBD — question for William. The quick start needs a working server and API access, which we don't have yet. When we do, it will be:
-
-1. Copy `config/example.yaml` to a private location and fill in your values.
-2. Put secrets in Ansible Vault (see [docs/deployment.md](docs/deployment.md)).
-3. Run the Ansible playbook against a blank Debian 13 server.
-4. Assign an issue on an allowlisted repo to the bot.
-
-## Rules
-
-- No secrets in this repo.
-- No company-specific values in this repo. Use your own private config.
-- Agents never merge. A human does.
