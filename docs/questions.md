@@ -12,8 +12,8 @@ Already decided, so not asked: we use OpenCode , DeepSeek Flash comes through Op
 
 **Access and deployment**
 
-6. What form does server access take: an OVH account, an API key, or SSH keys on existing servers?
-9. Do we need to create a new Mattermost workspace, or is there an existing one we can get access to? If one exists, which channel should we use?
+3. What form does server access take: an OVH account, an API key, or SSH keys on existing servers?
+4. Do we need to create a new Mattermost workspace, or is there an existing one we can get access to? If one exists, which channel should we use?
 
 
 
