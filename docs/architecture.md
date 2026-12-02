@@ -7,7 +7,7 @@
 | Orchestrator (Node/TypeScript) | Receives issues, keeps task state, picks a server, enforces limits, runs the kill switch  |
 | Postgres | Stores tasks, states, token and spend counts, audit log  |
 | Agent server (OVH VPS, Debian 13) | One per agent. Runs the task containers |
-| OpenCode | The coding tool the agent uses |
+| OpenCode | The agent. Runs the coding loop in the task container. Hermes is the other option; only one is used, William to confirm [Proposed] |
 | DeepSeek Flash | The model |
 | Task container (Docker) | A fresh one for each task, deleted afterwards  |
 | Reviewer agents (2) | Review the change before the PR is shown to humans (the flow has two reviewers; how they run: TBD — question for William) |
@@ -44,11 +44,11 @@ flowchart LR
     DB[(Postgres)]
     MM[Mattermost]
     subgraph S1[Agent server 1]
-        A1[Hermes agent]
+        A1[Agent]
         C1[Task container<br/>OpenCode]
     end
     subgraph S2[Agent server 2]
-        A2[Hermes agent]
+        A2[Agent]
         C2[Task container<br/>OpenCode]
     end
     LLM[DeepSeek Flash]
@@ -108,4 +108,4 @@ MVP criterion 2 approach, to be tested in Phase 2:
 - Each task starts clean. Nothing carries over from other tasks.
 - Sub-agents get only the part of the context they need.
 - Test: a task larger than one model window must finish with the key facts intact. Pass/fail rule: TBD — question for William.
-- Model window size and Hermes/OpenCode context features: TBD — question for William. We have not verified them.
+- Model window size and OpenCode context features: TBD — question for William. We have not verified them.

@@ -44,7 +44,7 @@ Run playbooks with `--ask-vault-pass` or a vault password file kept outside the 
 ansible-playbook -i <inventory> site.yml --ask-vault-pass
 ```
 
-Expected to do [Proposed]: update the base system, create the agent user without sudo, install Docker, set up the firewall, install Hermes and OpenCode, install the agent config. The real list is whatever the roles in `deploy/ansible/` do.
+Expected to do [Proposed]: update the base system, create the agent user without sudo, install Docker, set up the firewall, install OpenCode, install the agent config. The real list is whatever the roles in `deploy/ansible/` do.
 
 It must be safe to run again and change nothing the second time.
 

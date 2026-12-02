@@ -59,8 +59,7 @@ At any step the agent can stop and ask a human in Mattermost. The task waits unt
 
 | Part | Choice | Status |
 |------|--------|--------|
-| Agents | Hermes | [Confirmed] |
-| Coding tool | OpenCode | [Confirmed] |
+| Agent runtime | OpenCode (Hermes or OpenCode, not both, so we use OpenCode). William is giving OpenCode API access | [Confirmed] that it is one of the two. [Proposed] that it is OpenCode. William to confirm |
 | Model | DeepSeek Flash | [Confirmed] |
 | Servers | OVH VPS, blank Debian 13, 4 cores, 8 GB, one agent each | [Confirmed] |
 | Chat | Mattermost | [Confirmed] |
