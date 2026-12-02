@@ -1,0 +1,72 @@
+# Example config. Copy to a private location and fill in your values.
+# No secrets here. Secrets go in Ansible Vault or environment variables.
+# Every "TBD" is a question for William (see docs/risks-and-questions.md).
+# Key names are a [Proposed] design; they are not tied to any existing tool.
+
+limits:
+  max_retries: 2              # [Proposed]
+  max_subagents_per_task: 3   # [Proposed]
+  max_tokens_per_task: null   # TBD — question for William
+  daily_spend_cap_usd: null   # TBD — question for William
+  max_task_minutes: null      # TBD — question for William
+  max_parallel_tasks_per_server: 1   # [Confirmed] one agent per server
+
+fleet:
+  agent_servers: 2            # [Proposed] start with 2, scale to 10 after the pilot
+
+kill_switch:
+  enabled: true
+  # Who may use it. Names are placeholders.
+  allowed_users:
+    - example-admin
+
+repos:
+  # Agents only work on repos listed here. Empty list means no repo is allowed.
+  allowlist:
+    - example-org/example-repo
+  # Users who may assign the bot.
+  allowed_requesters:
+    - example-user
+
+model:
+  provider: deepseek          # [Confirmed]
+  name: deepseek-flash        # [Confirmed]. Check the exact model ID: TBD — question for William
+  api_key_env: MODEL_API_KEY  # Name of the environment variable. The key itself is not stored here.
+
+agent:
+  runtime: hermes             # [Confirmed]
+  coding_tool: opencode       # [Confirmed]
+
+review:
+  reviewers: 2                # [Confirmed]
+  human_merge_required: true  # Always true. Do not change.
+
+checks:
+  # Commands the agent must pass before review. Set per repo.
+  test: "TBD"
+  lint: "TBD"
+  build: "TBD"
+
+container:
+  runtime: docker             # [Proposed]
+  fresh_per_task: true
+  run_as_root: false
+  privileged: false
+  cpu_limit: null             # TBD — question for William
+  memory_limit: null          # TBD — question for William
+  allowed_hosts: []           # Hosts the container may reach. TBD — question for William
+
+mattermost:
+  url: "https://mattermost.example.com"
+  channel: "example-channel"  # Where questions and alerts are posted
+  bot_token_env: MATTERMOST_BOT_TOKEN
+
+git_host:
+  provider: github            # [Assumption]
+  bot_token_env: GIT_BOT_TOKEN
+
+database:
+  url_env: DATABASE_URL       # Postgres connection string, kept out of this file
+
+audit:
+  retention_days: null        # TBD — question for William
